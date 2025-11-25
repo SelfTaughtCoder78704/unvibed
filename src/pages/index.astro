@@ -1,0 +1,248 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import UnvibedSlideshow from '../components/UnvibedSlideshow.jsx';
+import ContactModal from '../components/ContactModal.jsx';
+---
+
+<BaseLayout>
+  <!-- Sticky White Header with Logo and CTA -->
+  <header class="sticky top-0 left-0 right-0 z-50 bg-white backdrop-blur-md border-b border-gray-200">
+    <div class="px-6 py-2 flex items-center justify-between">
+      <a href="/" class="inline-block">
+        <img 
+          src="/white.png" 
+          alt="Unvibed - From Prototype Chaos to Production" 
+          class="h-14 md:h-24 w-auto transition-transform hover:scale-105 duration-200"
+        />
+      </a>
+      
+      <button
+        onclick="window.openContactModal()"
+        class="bg-black hover:bg-gray-800 text-white font-bold text-sm md:text-base px-6 md:px-8 py-3 md:py-4 rounded-lg transition-colors duration-200 whitespace-nowrap"
+      >
+        Let's Talk
+      </button>
+    </div>
+  </header>
+
+  <!-- Contact Modal -->
+  <ContactModal client:load />
+
+  <main>
+    <!-- Cinematic Opening Sequence -->
+    <UnvibedSlideshow client:load />
+
+    <!-- Enter Unvibed -->
+    <section class="min-h-screen flex items-center justify-center bg-gradient-to-b from-black via-[#0a0a0a] to-[#020617] snap-start">
+      <div class="max-w-5xl mx-auto px-6 py-32 text-center">
+        <h1 class="text-6xl md:text-8xl lg:text-9xl font-bold mb-10 text-balance leading-tight">
+          Enter Unvibed
+        </h1>
+        <p class="text-3xl md:text-4xl lg:text-5xl font-bold text-unvibed-accent mb-12 text-balance leading-tight">
+          We turn AI prototypes into production-grade systems.
+        </p>
+        <div class="max-w-3xl mx-auto text-base md:text-lg text-slate-300 space-y-8">
+          <p class="text-xl md:text-2xl">
+            10+ years of traditional software engineering discipline.
+          </p>
+          <p class="text-xl md:text-2xl">
+            3+ years of deep AI integration experience.
+          </p>
+          <p class="text-xl md:text-2xl">
+            Specialized in stabilizing chaotic AI + JavaScript codebases.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- What Founders Are Struggling With -->
+    <section class="py-32 bg-gradient-to-b from-[#020617] via-[#0a0a0a] to-black">
+      <div class="max-w-unvibed mx-auto px-6">
+        <h2 class="text-5xl md:text-7xl font-bold mb-20 text-center text-balance leading-tight">
+          What founders are drowning in
+        </h2>
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div class="border border-unvibed-border rounded-xl p-10 bg-unvibed-dark/50 backdrop-blur-sm hover:border-red-400/30 transition-all duration-300 hover:shadow-lg hover:shadow-red-500/5 group">
+            <h3 class="text-2xl md:text-3xl font-bold mb-6 text-red-400 group-hover:text-red-300 transition-colors">Spaghetti Code</h3>
+            <p class="text-slate-400 text-base md:text-lg leading-relaxed">
+              AI-generated React components with duplicated logic, inconsistent patterns, and zero architectural cohesion.
+            </p>
+          </div>
+          
+          <div class="border border-unvibed-border rounded-xl p-10 bg-unvibed-dark/50 backdrop-blur-sm hover:border-orange-400/30 transition-all duration-300 hover:shadow-lg hover:shadow-orange-500/5 group">
+            <h3 class="text-2xl md:text-3xl font-bold mb-6 text-orange-400 group-hover:text-orange-300 transition-colors">Contradictory Rules</h3>
+            <p class="text-slate-400 text-base md:text-lg leading-relaxed">
+              Business logic that works in one place, breaks in another, and nobody knows which version is correct.
+            </p>
+          </div>
+          
+          <div class="border border-unvibed-border rounded-xl p-10 bg-unvibed-dark/50 backdrop-blur-sm hover:border-yellow-400/30 transition-all duration-300 hover:shadow-lg hover:shadow-yellow-500/5 group">
+            <h3 class="text-2xl md:text-3xl font-bold mb-6 text-yellow-400 group-hover:text-yellow-300 transition-colors">Brittle Auth & State</h3>
+            <p class="text-slate-400 text-base md:text-lg leading-relaxed">
+              Authentication flows and state management that barely hold together—until you touch them.
+            </p>
+          </div>
+          
+          <div class="border border-unvibed-border rounded-xl p-10 bg-unvibed-dark/50 backdrop-blur-sm hover:border-blue-400/30 transition-all duration-300 hover:shadow-lg hover:shadow-blue-500/5 group">
+            <h3 class="text-2xl md:text-3xl font-bold mb-6 text-blue-400 group-hover:text-blue-300 transition-colors">The One-Time Demo</h3>
+            <p class="text-slate-400 text-base md:text-lg leading-relaxed">
+              It works perfectly… once. In a specific browser. With specific data. Don't refresh.
+            </p>
+          </div>
+          
+          <div class="border border-unvibed-border rounded-xl p-10 bg-unvibed-dark/50 backdrop-blur-sm hover:border-purple-400/30 transition-all duration-300 hover:shadow-lg hover:shadow-purple-500/5 group">
+            <h3 class="text-2xl md:text-3xl font-bold mb-6 text-purple-400 group-hover:text-purple-300 transition-colors">AI Artifacts</h3>
+            <p class="text-slate-400 text-base md:text-lg leading-relaxed">
+              Leftover hallucinations, commented-out alternatives, and "TODO: refactor this" that never gets refactored.
+            </p>
+          </div>
+          
+          <div class="border border-unvibed-border rounded-xl p-10 bg-unvibed-dark/50 backdrop-blur-sm hover:border-pink-400/30 transition-all duration-300 hover:shadow-lg hover:shadow-pink-500/5 group">
+            <h3 class="text-2xl md:text-3xl font-bold mb-6 text-pink-400 group-hover:text-pink-300 transition-colors">No Clear Path Forward</h3>
+            <p class="text-slate-400 text-base md:text-lg leading-relaxed">
+              You're stuck. Traditional devs want to rebuild. AI tools make it worse. You're trapped.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Unvibed Is Different -->
+    <section class="py-32 bg-gradient-to-b from-black via-[#0a0a0a] to-[#020617]">
+      <div class="max-w-5xl mx-auto px-6">
+        <h2 class="text-5xl md:text-7xl font-bold mb-20 text-center text-balance leading-tight">
+          Why Unvibed is different
+        </h2>
+        <div class="space-y-12">
+          <div class="border-l-4 border-unvibed-accent pl-8">
+            <h3 class="text-2xl md:text-3xl font-bold mb-4">The Hybrid Lens</h3>
+            <p class="text-xl text-unvibed-text-muted">
+              Old-school engineering discipline meets new-school AI fluency. I've built enterprise systems 
+              and cleaned up AI-generated chaos. I speak both languages.
+            </p>
+          </div>
+          
+          <div class="border-l-4 border-unvibed-accent pl-8">
+            <h3 class="text-2xl md:text-3xl font-bold mb-4">We Design Systems, Not Just Features</h3>
+            <p class="text-xl text-unvibed-text-muted">
+              I don't patch your prototype. I extract the real requirements, impose architectural clarity, 
+              and build systems that scale.
+            </p>
+          </div>
+          
+          <div class="border-l-4 border-unvibed-accent pl-8">
+            <h3 class="text-2xl md:text-3xl font-bold mb-4">We Embrace Your Mess</h3>
+            <p class="text-xl text-unvibed-text-muted">
+              I don't fear your chaotic repo. I've seen it before. I know how to harden AI-shaped prototypes 
+              into reliable, production-ready products.
+            </p>
+          </div>
+          
+          <div class="border-l-4 border-unvibed-accent pl-8">
+            <h3 class="text-2xl md:text-3xl font-bold mb-4">Anti-Chaos, Anti-Vibe, Anti-Prototype</h3>
+            <p class="text-xl text-unvibed-text-muted">
+              I replace gut feelings with structure. I turn vibes into systems. I transform prototypes 
+              into products you can actually ship.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How We Work -->
+    <section class="py-24 bg-unvibed-gray">
+      <div class="max-w-unvibed mx-auto px-6">
+        <h2 class="text-4xl md:text-6xl font-bold mb-16 text-center text-balance">
+          How we work
+        </h2>
+        <div class="grid md:grid-cols-3 gap-12">
+          <div class="text-center">
+            <div class="w-20 h-20 rounded-full bg-unvibed-accent/20 border-2 border-unvibed-accent flex items-center justify-center mx-auto mb-6 text-3xl font-bold">
+              1
+            </div>
+            <h3 class="text-2xl font-bold mb-4">Audit & Stabilization Review</h3>
+            <p class="text-lg text-unvibed-text-muted">
+              We dive into your codebase, understand what you've built, identify the chaos, 
+              and map the path from prototype to production.
+            </p>
+          </div>
+          
+          <div class="text-center">
+            <div class="w-20 h-20 rounded-full bg-unvibed-accent/20 border-2 border-unvibed-accent flex items-center justify-center mx-auto mb-6 text-3xl font-bold">
+              2
+            </div>
+            <h3 class="text-2xl font-bold mb-4">Chaos-to-Production Blueprint</h3>
+            <p class="text-lg text-unvibed-text-muted">
+              We create a clear, actionable roadmap: what to stabilize, what to rebuild, 
+              what to keep, and how to architect for scale.
+            </p>
+          </div>
+          
+          <div class="text-center">
+            <div class="w-20 h-20 rounded-full bg-unvibed-accent/20 border-2 border-unvibed-accent flex items-center justify-center mx-auto mb-6 text-3xl font-bold">
+              3
+            </div>
+            <h3 class="text-2xl font-bold mb-4">Stabilized Build & Support</h3>
+            <p class="text-lg text-unvibed-text-muted">
+              We execute the transformation: clean architecture, reliable systems, 
+              production-grade code. Then we support you as you scale.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Founder / Credibility -->
+    <section class="py-24 bg-unvibed-dark">
+      <div class="max-w-4xl mx-auto px-6">
+        <div class="border border-unvibed-border rounded-2xl p-12 bg-unvibed-gray/50">
+          <h2 class="text-3xl md:text-5xl font-bold mb-8 text-center">
+            Who's behind Unvibed
+          </h2>
+          <div class="space-y-6 text-lg md:text-xl text-unvibed-text-muted">
+            <p>
+              I'm a software engineer with 10+ years of real production experience—backend, frontend, 
+              fullstack, DevOps, system design, and architecture. I've built enterprise systems that 
+              serve millions of users.
+            </p>
+            <p>
+              For the past 3 years, I've been deep in the AI-first world—not surface-level hype, 
+              but production-grade AI integration: RAG pipelines, agent orchestration, safety layers, 
+              tool-based LLM behavior.
+            </p>
+            <p>
+              I've been the "adult in the room" cleaning up chaotic AI prototypes more times than I can count. 
+              I've lived the pain of extracting real requirements from vibes, imposing structure where none exists, 
+              and turning half-baked stacks into real products.
+            </p>
+            <p class="text-2xl font-bold text-unvibed-text pt-6">
+              That experience is now my superpower—and it's what Unvibed is built on.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="py-32 bg-gradient-to-b from-unvibed-gray to-unvibed-dark">
+      <div class="max-w-4xl mx-auto px-6 text-center">
+        <h2 class="text-5xl md:text-7xl font-bold mb-8 text-balance">
+          Stuck in prototype limbo?
+        </h2>
+        <p class="text-2xl md:text-3xl text-unvibed-text-muted mb-12 text-balance">
+          Let's talk about stabilizing your product.
+        </p>
+        <button
+          onclick="window.openContactModal()"
+          class="inline-block bg-unvibed-accent hover:bg-unvibed-accent-muted text-white font-bold text-xl px-12 py-6 rounded-xl transition-colors duration-200"
+        >
+          Request an Audit
+        </button>
+        <p class="mt-8 text-unvibed-text-muted">
+          Or email directly: <a href="mailto:hello@unvibed.dev" class="text-unvibed-accent hover:underline">hello@unvibed.dev</a>
+        </p>
+      </div>
+    </section>
+  </main>
+</BaseLayout>
+
